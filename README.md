@@ -2,14 +2,6 @@
 
 基于Frp开发的内网穿透管理平台，支持多用户、多节点，支持速率，中心化配置，通过网页修改配置，实时生效。
 
-[GOST开源地址](https://github.com/go-gost/gost)
-
-[FRP开源地址](https://github.com/fatedier/frp)
-
-如果想快速体验，可直接使用我提供的服务
-
-[地址](https://gost.sian.one)
-
 ## 其他说明
 Github为开源版，功能上只适合个人使用或者朋友之间共享使用
 
