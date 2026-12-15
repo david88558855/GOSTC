@@ -1,9 +1,9 @@
 package event
 
 import (
-	service "github.com/SianHH/frp-package/package"
-	"github.com/SianHH/frp-package/package/frpc"
-	v1 "github.com/SianHH/frp-package/pkg/config/v1"
+	service "github.com/david88558855/frp-package/package"
+	"github.com/david88558855/frp-package/package/frpc"
+	v1 "github.com/david88558855/frp-package/pkg/config/v1"
 	"github.com/lesismal/arpc"
 	"os"
 	"time"

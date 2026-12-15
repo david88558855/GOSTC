@@ -1,8 +1,8 @@
 package event
 
 import (
-	service "github.com/SianHH/frp-package/package"
-	"github.com/SianHH/frp-package/package/frps"
+	service "github.com/david88558855/frp-package/package"
+	"github.com/david88558855/frp-package/package/frps"
 	"github.com/lesismal/arpc"
 	"time"
 )

@@ -4,7 +4,7 @@ import (
 	_ "embed"
 	"fmt"
 	"gioui.org/io/system"
-	service2 "github.com/SianHH/frp-package/package"
+	service2 "github.com/david88558855/frp-package/package"
 	"github.com/energye/systray"
 	"gostc-sub/gui/global"
 	"gostc-sub/gui/registry"

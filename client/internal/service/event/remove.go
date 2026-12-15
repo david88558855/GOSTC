@@ -1,7 +1,7 @@
 package event
 
 import (
-	service "github.com/SianHH/frp-package/package"
+	service "github.com/david88558855/frp-package/package"
 	"github.com/lesismal/arpc"
 )
 

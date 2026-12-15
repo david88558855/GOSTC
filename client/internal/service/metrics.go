@@ -1,7 +1,7 @@
 package service
 
 import (
-	"github.com/SianHH/frp-package/server/metrics"
+	"github.com/david88558855/frp-package/server/metrics"
 	"github.com/lesismal/arpc"
 	"time"
 )
@@ -25,7 +25,7 @@ func (m *Metrics) CloseClient() {
 
 }
 
-func (m *Metrics) NewProxy(name string, proxyType string) {
+func (m *Metrics) NewProxy(name string, proxyType string, user string, clientID string) {
 }
 
 func (m *Metrics) CloseProxy(name string, proxyType string) {

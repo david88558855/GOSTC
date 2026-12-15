@@ -2,7 +2,7 @@ package service
 
 import (
 	"errors"
-	service "github.com/SianHH/frp-package/package"
+	service "github.com/david88558855/frp-package/package"
 	"github.com/lesismal/arpc"
 	"gostc-sub/internal/common"
 	"gostc-sub/internal/service/event"
