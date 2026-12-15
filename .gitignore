@@ -1,0 +1,13 @@
+.idea
+/server/data
+/server/dist
+/client/dist
+/proxy/dist
+/proxy/data
+/web/dist
+/web/node_modules
+*.aar
+*.jar
+/client/webui/node_modules
+/client/webui/dist
+/client/webui/dist.zip
