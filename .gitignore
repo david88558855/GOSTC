@@ -11,3 +11,6 @@
 /client/webui/node_modules
 /client/webui/dist
 /client/webui/dist.zip
+/client/webui/frontend/node_modules
+/client/webui/frontend/dist
+/client/webui/frontend/dist.zip

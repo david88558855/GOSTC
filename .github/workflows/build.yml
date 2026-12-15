@@ -118,3 +118,39 @@ jobs:
 
       - name: Remove proxy file
         run: rm -rf ./proxy/dist
+
+  gui:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - goarch: amd64
+            suffix: v1
+          - goarch: '386'
+            suffix: sse2
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - uses: actions/setup-go@v4
+        with:
+          go-version: '1.27.5'
+
+      - name: Build GUI (windows/${{ matrix.goarch }})
+        working-directory: ./client/gui
+        env:
+          CGO_ENABLED: 0
+          GOOS: windows
+          GOARCH: ${{ matrix.goarch }}
+        run: go build -ldflags="-H windowsgui -w -s" -o gostc-gui.exe .
+
+      - name: Package GUI
+        working-directory: ./client/gui
+        run: zip -j gostc-gui_windows_${{ matrix.goarch }}_${{ matrix.suffix }}.zip gostc-gui.exe ../LICENSE
+
+      - name: Upload GUI release
+        uses: softprops/action-gh-release@da05d552573ad5aba039eaac05058a918a7bf631
+        with:
+          files: |
+            ./client/gui/gostc-gui_windows_*.zip
