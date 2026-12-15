@@ -268,7 +268,3 @@ go build -ldflags="-H windowsgui -w -s" -o gostc-gui.exe ./gui/
 如果后台管理服务不启用SSL，需要设置--tls=false
 
 -addr指定的127.0.0.1:8080修改为实际的后台管理
-
-## 赞助
-<img style="width: 40%;display: inline-block" src="https://raw.githubusercontent.com/SianHH/gostc-open/main/images/zfb.png" alt=""/>
-<img style="width: 40%;display: inline-block" src="https://raw.githubusercontent.com/SianHH/gostc-open/main/images/wx.png" alt=""/>
