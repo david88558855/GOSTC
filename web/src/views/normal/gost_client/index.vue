@@ -14,7 +14,6 @@ import {
 } from "../../../api/normal/gost_client.js";
 import {copyToClipboard} from "../../../utils/copy.js";
 import router from "../../../router/index.js";
-import {appStore} from "../../../store/app.js";
 import {flowFormat} from "../../../utils/flow.js";
 import {goToUrl} from "../../../utils/browser.js";
 import moment from "moment/moment.js";
@@ -245,12 +244,6 @@ const generateCmdString = () => {
         客户端运行命令：
         <div>{{ generateCmdString() }}</div>
         <div>将xxxxxx修改为你的客户端密钥</div>
-      </n-alert>
-    </AppCard>
-
-    <AppCard :show-border="false">
-      <n-alert type="info">
-        客户端最新版本：{{ appStore().siteConfig.version }}
       </n-alert>
     </AppCard>
 
