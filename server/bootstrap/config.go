@@ -61,7 +61,7 @@ GOSTC_ADMIN_ADDR=%s
 
 func writeConfigFile(path string) error {
 	global.Config = configs.Config{
-		Address:   "0.0.0.0:8080",
+		Address:   "0.0.0.0:9090",
 		AuthKey:   utils.RandStr(16, utils.AllDict),
 		AuthExp:   time.Hour * 24 * 7,
 		AuthRenew: time.Hour * 2,

@@ -39,7 +39,7 @@ systemctl status gostc-admin # 查看状态
 
 数据目录：**/usr/local/gostc-admin/data/**
 
-默认端口：8080
+默认端口：9090
 
 默认账号密码：admin/admin
 
@@ -71,8 +71,8 @@ rm -rf /usr/local/bin/gostc
 
 ### 将客户端/节点注册为服务
 ```shell
-gostc install --tls=false -addr 127.0.0.1:8080 -key ****** # 客户端
-gostc install --tls=false -addr 127.0.0.1:8080 -s -key ****** # 节点
+gostc install --tls=false -addr 127.0.0.1:9090 -key ****** # 客户端
+gostc install --tls=false -addr 127.0.0.1:9090 -s -key ****** # 节点
 # install后，需要systemctl start gostc启动服务
 ```
 --tls：根据实际的情况设置
@@ -91,7 +91,7 @@ systemctl status gostc # 查看状态
 如需更换密钥，需要先卸载服务，然后重新注册
 ```shell
 gostc uninstall
-gostc install --tls=false -addr 127.0.0.1:8080 -s -key ****** # 重新注册
+gostc install --tls=false -addr 127.0.0.1:9090 -s -key ****** # 重新注册
 ```
 
 **注意：由于服务名称重复，无法同时运行多个客户端/节点，如需启动多个客户端和节点，请将程序通过pm2、supervisor类似的进程管理工具启动**
@@ -106,7 +106,7 @@ services:
   client1:
     image: sianhh/gostc-admin:latest
     restart: always
-    network_mode: host # 服务端根据情况配置网络情况，默认端口8080，可以修改配置文件更改
+    network_mode: host # 服务端根据情况配置网络情况，默认端口9090，可以修改配置文件更改
     container_name: gostc-admin
     volumes:
       - ./data:/app/data # 数据目录，包含配置文件，日志文件
@@ -224,17 +224,22 @@ go build -ldflags="-H windowsgui -w -s" -o gostc-gui.exe ./gui/
 ```shell
 ./server
 ```
-默认端口8080，默认账号密码admin/admin
+默认端口9090，默认账号密码admin/admin
+
+启用 HTTPS（不指定证书时自动生成自签证书，无需额外配置；也可通过 --tls-cert/--tls-key 指定证书）：
+```shell
+./server --tls
+```
 
 ## 客户端和节点如何指定服务端地址
 ```shell
 # 节点
-./gostc --tls=false -addr 127.0.0.1:8080 -s -key ******
+./gostc --tls=false -addr 127.0.0.1:9090 -s -key ******
 
 # 客户端
-./gostc --tls=false -addr 127.0.0.1:8080 -key ******
+./gostc --tls=false -addr 127.0.0.1:9090 -key ******
 ```
 
 如果后台管理服务不启用SSL，需要设置--tls=false
 
--addr指定的127.0.0.1:8080修改为实际的后台管理
+-addr指定的127.0.0.1:9090修改为实际的后台管理

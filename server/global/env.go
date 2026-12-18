@@ -47,4 +47,7 @@ var (
 	LICENCE_URL      string
 	LICENCE_FILE     string
 	LICENCE_PROXY    string
+	FLAG_TLS         = false // 是否启用 HTTPS
+	TLS_CERT         = ""    // TLS 证书文件路径，为空时自动生成自签证书
+	TLS_KEY          = ""    // TLS 私钥文件路径
 )

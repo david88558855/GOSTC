@@ -37,13 +37,17 @@ func init() {
 		&CloseTotp,
 		&MigrateCmd,
 	} {
-		cmd.Flags().StringVarP(&global.BASE_PATH, "path", "p", "", "app run dir")
-		cmd.Flags().StringVarP(&global.LOGGER_LEVEL, "log-level", "", "warn", "log level debug|info|warn|error|fatal")
-		cmd.Flags().BoolVarP(&global.FLAG_DEV, "dev", "d", false, "app run dev")
-		cmd.Flags().StringVarP(&global.LICENCE, "licence", "l", "", "app licence")
-		cmd.Flags().StringVarP(&global.LICENCE_URL, "licence-url", "", "https://licence.sian.one", "app licence url")
-		cmd.Flags().StringVarP(&global.LICENCE_FILE, "licence-file", "", "", "load licence from file")
-		cmd.Flags().StringVarP(&global.LICENCE_PROXY, "licence-proxy", "", "", "load licence use http proxy, example: http://username:password@proxy.example.com:8080")
+		cmd.Flags().StringVarP(&global.BASE_PATH, "path", "p", "", "应用运行目录")
+		cmd.Flags().StringVarP(&global.LOGGER_LEVEL, "log-level", "", "warn", "日志级别 debug|info|warn|error|fatal")
+		cmd.Flags().BoolVarP(&global.FLAG_DEV, "dev", "d", false, "以开发模式运行")
+		cmd.Flags().StringVarP(&global.LICENCE, "licence", "l", "", "应用授权码")
+		cmd.Flags().StringVarP(&global.LICENCE_URL, "licence-url", "", "https://licence.sian.one", "授权服务地址")
+		cmd.Flags().StringVarP(&global.LICENCE_FILE, "licence-file", "", "", "从文件加载授权")
+		cmd.Flags().StringVarP(&global.LICENCE_PROXY, "licence-proxy", "", "", "加载授权时使用的 HTTP 代理，示例：http://username:password@proxy.example.com:8080")
+		cmd.Flags().BoolVarP(&global.FLAG_TLS, "tls", "", false, "启用 HTTPS（默认自动生成自签证书）")
+		cmd.Flags().StringVarP(&global.TLS_CERT, "tls-cert", "", "", "TLS 证书文件路径（不指定则自动生成自签证书）")
+		cmd.Flags().StringVarP(&global.TLS_KEY, "tls-key", "", "", "TLS 私钥文件路径（需与 --tls-cert 成对使用）")
+		cmd.Flags().BoolP("help", "h", false, "显示帮助信息")
 	}
 }
 
