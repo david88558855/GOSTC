@@ -4,12 +4,14 @@ import (
 	"fmt"
 	"go.uber.org/zap"
 	"gopkg.in/yaml.v3"
+	"net"
 	"os"
 	"path/filepath"
 	"server/configs"
 	"server/global"
 	"server/pkg/env"
 	"server/pkg/utils"
+	"strconv"
 	"time"
 )
 
@@ -50,6 +52,19 @@ func envCfg() {
 	if addr != "" {
 		global.Config.Address = addr
 		global.Logger.Info("overwrite address configuration with environment variables", zap.String("GOSTC_ADMIN_ADDR", addr))
+	}
+
+	// --port 命令行参数优先级最高：保留原监听 IP，仅替换端口
+	if global.PORT_SET {
+		if global.PORT < 1 || global.PORT > 65535 {
+			global.Logger.Fatal("invalid port", zap.Int("port", global.PORT), zap.String("range", "1-65535"))
+		}
+		host, _, err := net.SplitHostPort(global.Config.Address)
+		if err != nil {
+			global.Logger.Fatal("parse address fail", zap.String("address", global.Config.Address), zap.Error(err))
+		}
+		global.Config.Address = net.JoinHostPort(host, strconv.Itoa(global.PORT))
+		global.Logger.Info("overwrite address configuration with --port", zap.String("address", global.Config.Address))
 	}
 
 	fmt.Printf(`
