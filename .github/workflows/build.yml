@@ -2,9 +2,9 @@ name: Build
 
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
+    tags:
+      - 'v*'
+      - '!v*beta*'
 
 permissions:
   contents: write
@@ -51,8 +51,6 @@ jobs:
       - name: Upload server release
         uses: softprops/action-gh-release@da05d552573ad5aba039eaac05058a918a7bf631
         with:
-          tag_name: latest
-          prerelease: true
           files: |
             ./server/dist/*.tar.gz
             ./server/dist/*.zip
@@ -81,8 +79,6 @@ jobs:
       - name: Upload client release
         uses: softprops/action-gh-release@da05d552573ad5aba039eaac05058a918a7bf631
         with:
-          tag_name: latest
-          prerelease: true
           files: |
             ./client/dist/*.tar.gz
             ./client/dist/*.zip
@@ -111,8 +107,6 @@ jobs:
       - name: Upload release
         uses: softprops/action-gh-release@da05d552573ad5aba039eaac05058a918a7bf631
         with:
-          tag_name: latest
-          prerelease: true
           files: |
             ./proxy/dist/*.tar.gz
             ./proxy/dist/*.zip
@@ -150,7 +144,5 @@ jobs:
       - name: Upload GUI release
         uses: softprops/action-gh-release@da05d552573ad5aba039eaac05058a918a7bf631
         with:
-          tag_name: latest
-          prerelease: true
           files: |
             ./client/gui/gostc-gui_windows_amd64_v1.zip
