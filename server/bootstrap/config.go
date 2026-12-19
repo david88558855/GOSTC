@@ -28,6 +28,7 @@ func InitConfig() {
 		} else {
 			global.Logger.Info("init config finish", zap.String("path", configFilePath))
 		}
+		envCfg()
 		return
 	}
 	if stat.IsDir() {
