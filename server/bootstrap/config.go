@@ -17,7 +17,7 @@ import (
 
 func InitConfig() {
 	configFilePath := global.BASE_PATH + "/data/config.yaml"
-	_ = os.MkdirAll(filepath.Dir(configFilePath), 0666)
+	_ = os.MkdirAll(filepath.Dir(configFilePath), 0755)
 
 	global.Logger.Info("init config", zap.String("path", configFilePath))
 	stat, err := os.Stat(configFilePath)
@@ -98,5 +98,8 @@ func writeConfigFile(path string) error {
 		},
 	}
 	marshal, _ := yaml.Marshal(global.Config)
-	return os.WriteFile(path, marshal, 0666)
+	if err := os.WriteFile(path, marshal, 0600); err != nil {
+		return err
+	}
+	return os.Chmod(path, 0600)
 }

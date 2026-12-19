@@ -6,8 +6,16 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
 	"io"
+	"strings"
 	"sync"
 	"time"
+)
+
+const (
+	// maxLogBodySize 单个请求最多记录/缓存的请求体字节数，防止超大请求撑爆内存
+	maxLogBodySize = 1 << 20 // 1MB
+	// maxLogRespSize 最多记录的响应体字节数
+	maxLogRespSize = 4096
 )
 
 var respPool = sync.Pool{
@@ -42,6 +50,11 @@ type Data struct {
 	Ms        int64
 }
 
+// isSensitiveUrl 认证类接口的请求/响应体会携带密码、验证码、令牌等敏感信息，不写入访问日志
+func isSensitiveUrl(url string) bool {
+	return strings.HasPrefix(url, "/api/v1/auth/")
+}
+
 func Logger(log *zap.Logger, console bool, conditions ...func(ctx *gin.Context) bool) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var tag = false
@@ -63,8 +76,17 @@ func Logger(log *zap.Logger, console bool, conditions ...func(ctx *gin.Context) 
 		host := c.Request.Host
 		url := c.Request.RequestURI
 		ip := c.ClientIP()
-		reqBody, err := io.ReadAll(c.Request.Body)
-		c.Request.Body = io.NopCloser(bytes.NewBuffer(reqBody))
+
+		var reqBody []byte
+		if c.Request.Body != nil {
+			// 最多读取 maxLogBodySize+1 字节用于日志，剩余部分原样交还给后续 handler
+			rawBody, _ := io.ReadAll(io.LimitReader(c.Request.Body, maxLogBodySize+1))
+			c.Request.Body = io.NopCloser(io.MultiReader(bytes.NewReader(rawBody), c.Request.Body))
+			reqBody = rawBody
+			if len(reqBody) > maxLogBodySize {
+				reqBody = reqBody[:maxLogBodySize]
+			}
+		}
 
 		writer := respPool.Get().(*responseBodyWriter)
 		defer respPool.Put(writer)
@@ -74,10 +96,14 @@ func Logger(log *zap.Logger, console bool, conditions ...func(ctx *gin.Context) 
 		c.Next()
 
 		respBody := writer.body.Bytes()
-		if err == nil && len(respBody) >= 4096 {
-			respBody = respBody[:4096]
+		if len(respBody) > maxLogRespSize {
+			respBody = respBody[:maxLogRespSize]
 		}
 		writer.body.Reset() // 需要重置
+		if isSensitiveUrl(url) {
+			reqBody = []byte("***")
+			respBody = []byte("***")
+		}
 		status := c.Writer.Status()
 		ms := time.Now().Sub(start).Milliseconds()
 		log.Info("请求日志",

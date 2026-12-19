@@ -12,7 +12,7 @@ import (
 
 func InitConfig() {
 	configFilePath := global.BASE_PATH + "/data/config.yaml"
-	_ = os.MkdirAll(filepath.Dir(configFilePath), 0666)
+	_ = os.MkdirAll(filepath.Dir(configFilePath), 0755)
 
 	global.Logger.Info("init config", zap.String("path", configFilePath))
 	stat, err := os.Stat(configFilePath)

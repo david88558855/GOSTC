@@ -2,15 +2,9 @@ package utils
 
 import (
 	"bytes"
-	"math/rand"
-	"time"
+	crand "crypto/rand"
+	"math/big"
 )
-
-var random *rand.Rand
-
-func init() {
-	random = rand.New(rand.NewSource(time.Now().UTC().UnixNano()))
-}
 
 const (
 	LatterDict = "abcdefghijklmnopqrstuvwxyz"
@@ -18,21 +12,39 @@ const (
 	AllDict    = LatterDict + NumDict
 )
 
-// RandStr 生成随机字符串
+// RandStr 使用密码学安全随机源生成随机字符串
 func RandStr(num int, dict string) (str string) {
 	if num <= 0 {
 		num = 1
 	}
+	n := len(dict)
+	if n == 0 {
+		return ""
+	}
+	max := big.NewInt(int64(n))
 	var buf bytes.Buffer
+	buf.Grow(num)
 	for i := 0; i < num; i++ {
-		buf.WriteString(string(dict[random.Intn(len(dict))]))
+		idx, err := crand.Int(crand.Reader, max)
+		if err != nil {
+			// 系统随机源不可用属于致命错误，绝不能退回可预测的伪随机序列
+			panic("crypto/rand failed: " + err.Error())
+		}
+		buf.WriteByte(dict[idx.Int64()])
 	}
 	return buf.String()
 }
 
 // RandNum 随机数
 func RandNum(n int) int {
-	return random.Intn(n)
+	if n <= 0 {
+		return 0
+	}
+	v, err := crand.Int(crand.Reader, big.NewInt(int64(n)))
+	if err != nil {
+		panic("crypto/rand failed: " + err.Error())
+	}
+	return int(v.Int64())
 }
 
 // RandStrPrefix 随机字符串固定前缀

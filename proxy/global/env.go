@@ -14,11 +14,17 @@ func Init() {
 		MODE = "prod"
 	}
 	if BASE_PATH != "" {
-		BASE_PATH = filepath.Dir(BASE_PATH)
+		// -p 指定的是应用运行目录本身，直接使用（相对路径转绝对路径）
+		if abs, err := filepath.Abs(BASE_PATH); err == nil {
+			BASE_PATH = abs
+		}
 	} else {
-		BASE_PATH, _ = os.Executable()
+		if exe, err := os.Executable(); err == nil {
+			BASE_PATH = filepath.Dir(exe)
+		} else {
+			BASE_PATH, _ = os.Getwd()
+		}
 	}
-	BASE_PATH = filepath.Dir(BASE_PATH)
 	LOGGER_FILE_PATH = BASE_PATH + "/data/gostc-proxy.log"
 
 	fmt.Printf(`
@@ -33,7 +39,7 @@ LOGGER_LEVEL: %s
 }
 
 var (
-	VERSION   = "v2.1.1" // 版本
+	VERSION   = "v2.1.2" // 版本
 	BASE_PATH = ""       // 基础目录
 	/*
 		prod:生产模式，程序运行根路径和程序的所在目录保持一致

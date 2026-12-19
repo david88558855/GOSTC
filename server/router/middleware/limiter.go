@@ -23,12 +23,26 @@ func NewIPRateLimiter(r rate.Limit, b int) *IPRateLimiter {
 	}
 }
 
+// maxIPLimiters 限制记录的 IP 数量，防止大量来源 IP 导致 map 无限增长占用内存
+const maxIPLimiters = 4096
+
 func (i *IPRateLimiter) GetLimiter(ip string) *rate.Limiter {
 	i.mu.Lock()
 	defer i.mu.Unlock()
 
 	limiter, exists := i.ips[ip]
 	if !exists {
+		if len(i.ips) >= maxIPLimiters {
+			// 随机淘汰一半旧条目，避免内存持续膨胀
+			n := 0
+			for k := range i.ips {
+				delete(i.ips, k)
+				n++
+				if n >= maxIPLimiters/2 {
+					break
+				}
+			}
+		}
 		limiter = rate.NewLimiter(i.r, i.b)
 		i.ips[ip] = limiter
 	}
