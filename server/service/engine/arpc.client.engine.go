@@ -379,6 +379,8 @@ func (e *ARpcClientEngine) P2PConfig(tx *query.Query, p2pCode string) error {
 				UseEncryption:  p2p.UseEncryption == 1,
 				UseCompression: p2p.UseCompression == 1,
 				//BandwidthLimit:       fmt.Sprintf("%dKB", p2p.Limiter*128),
+				// frp-package 客户端校验要求 BandwidthLimitMode 只能是 client 或 server，不能留空
+				BandwidthLimitMode:   "client",
 				ProxyProtocolVersion: "",
 			},
 		},

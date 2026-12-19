@@ -9,7 +9,6 @@ import (
 	"gostc-sub/internal/common"
 	service2 "gostc-sub/internal/service"
 	"io"
-	"net/http"
 	"os"
 	"time"
 )
@@ -104,7 +103,7 @@ func (svc *Tunnel) run() (err error) {
 }
 
 func (svc *Tunnel) loadConfig(url string) (result TunnelConfig, err error) {
-	response, err := http.Get(url)
+	response, err := common.TrustedClient().Get(url)
 	if err != nil {
 		return result, err
 	}

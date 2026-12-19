@@ -87,6 +87,11 @@ var tr = &http.Transport{
 	TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
 }
 
+// TrustedClient 返回跳过证书校验的 HTTP 客户端，用于访问自签证书的 HTTPS 控制台
+func TrustedClient() *http.Client {
+	return &http.Client{Transport: tr}
+}
+
 func parseUrl(reqUrl string) string {
 	// 最多跟随10次重定向
 	maxRedirects := 10

@@ -57,6 +57,8 @@ func (s *service) VisitorP2P(key string) (P2PConfig, error) {
 				SecretKey:  p2p.VKey,
 				ServerName: p2p.Code + "_p2pxtcp",
 			},
+			// frp 校验要求 XTCP 访问者 protocol 必须为 kcp 或 quic，留空会被客户端拒绝加载
+			Protocol:          "quic",
 			KeepTunnelOpen:    true,
 			MaxRetriesAnHour:  60,
 			MinRetryInterval:  60,

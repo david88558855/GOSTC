@@ -9,7 +9,6 @@ import (
 	"gostc-sub/internal/common"
 	service2 "gostc-sub/internal/service"
 	"io"
-	"net/http"
 	"os"
 	"time"
 )
@@ -101,7 +100,7 @@ func (svc *P2P) run() (err error) {
 }
 
 func (svc *P2P) loadConfig(url string) (result P2PConfig, err error) {
-	response, err := http.Get(url)
+	response, err := common.TrustedClient().Get(url)
 	if err != nil {
 		return result, err
 	}
