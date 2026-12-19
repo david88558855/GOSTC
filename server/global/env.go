@@ -43,11 +43,9 @@ var (
 	MODE             = "dev"
 	LOGGER_FILE_PATH = ""     // 日志文件路径
 	LOGGER_LEVEL     = "info" // 日志等级
-	LICENCE          string
-	LICENCE_URL      string
-	LICENCE_FILE     string
-	LICENCE_PROXY    string
-	FLAG_TLS         = false // 是否启用 HTTPS
-	TLS_CERT         = ""    // TLS 证书文件路径，为空时自动生成自签证书
-	TLS_KEY          = ""    // TLS 私钥文件路径
+	FLAG_TLS         = false  // 是否启用 HTTPS
+	TLS_CERT         = ""     // TLS 证书文件路径，为空时自动生成自签证书
+	TLS_KEY          = ""     // TLS 私钥文件路径
+	PORT             = 0      // 监听端口（--port 的值，需结合 PORT_SET 判断是否显式传入）
+	PORT_SET         = false  // 是否显式传入了 --port 参数
 )

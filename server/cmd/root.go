@@ -40,13 +40,10 @@ func init() {
 		cmd.Flags().StringVarP(&global.BASE_PATH, "path", "p", "", "应用运行目录")
 		cmd.Flags().StringVarP(&global.LOGGER_LEVEL, "log-level", "", "warn", "日志级别 debug|info|warn|error|fatal")
 		cmd.Flags().BoolVarP(&global.FLAG_DEV, "dev", "d", false, "以开发模式运行")
-		cmd.Flags().StringVarP(&global.LICENCE, "licence", "l", "", "应用授权码")
-		cmd.Flags().StringVarP(&global.LICENCE_URL, "licence-url", "", "https://licence.sian.one", "授权服务地址")
-		cmd.Flags().StringVarP(&global.LICENCE_FILE, "licence-file", "", "", "从文件加载授权")
-		cmd.Flags().StringVarP(&global.LICENCE_PROXY, "licence-proxy", "", "", "加载授权时使用的 HTTP 代理，示例：http://username:password@proxy.example.com:8080")
 		cmd.Flags().BoolVarP(&global.FLAG_TLS, "tls", "", false, "启用 HTTPS（默认自动生成自签证书）")
 		cmd.Flags().StringVarP(&global.TLS_CERT, "tls-cert", "", "", "TLS 证书文件路径（不指定则自动生成自签证书）")
 		cmd.Flags().StringVarP(&global.TLS_KEY, "tls-key", "", "", "TLS 私钥文件路径（需与 --tls-cert 成对使用）")
+		cmd.Flags().IntVarP(&global.PORT, "port", "", 0, "监听端口（覆盖配置文件与环境变量中的端口，范围 1-65535）")
 		cmd.Flags().BoolP("help", "h", false, "显示帮助信息")
 	}
 }
@@ -55,6 +52,8 @@ var RootCmd = cobra.Command{
 	Use: "",
 	Run: func(cmd *cobra.Command, args []string) {
 		global.Init()
+		// 记录 --port 是否被显式传入（PORT 的零值 0 本身有歧义：未传 vs 显式传 0）
+		global.PORT_SET = cmd.Flags().Changed("port")
 
 		bootstrap.InitLogger()
 		bootstrap.InitConfig()

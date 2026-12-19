@@ -11,18 +11,10 @@
 
 ## 一键安装脚本
 
-**一键脚本安装，推荐用国外网络环境的脚本，下载的是github最新的release，国内网络环境脚本安装会存在版本落后的情况**
-
 ### 服务端安装
 
-国外网络环境
 ```shell
-curl -sSL https://raw.githubusercontent.com/SianHH/gostc-open/main/install.sh | bash -s -- server
-```
-
-国内网络环境
-```shell
-curl -sSL https://alist.sian.one/direct/gostc/gostc-open/install.sh | bash -s -- server
+curl -sSL https://raw.githubusercontent.com/david88558855/GOSTC/main/install.sh | bash -s -- server
 ```
 
 install后，需要systemctl start gostc-admin启动服务
@@ -52,14 +44,8 @@ rm -rf /usr/local/gostc-admin/server
 
 ### 客户端/节点安装
 
-国外网络环境
 ```shell
-curl -sSL https://raw.githubusercontent.com/SianHH/gostc-open/main/install.sh | bash -s -- gostc
-```
-
-国内网络环境
-```shell
-curl -sSL https://alist.sian.one/direct/gostc/gostc-open/install.sh | bash -s -- gostc
+curl -sSL https://raw.githubusercontent.com/david88558855/GOSTC/main/install.sh | bash -s -- gostc
 ```
 
 文件目录：**/usr/local/bin/gostc**
